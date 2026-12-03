@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f1115">
+    <title>TFT / JCC Match Report</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="scripts/store.js"></script>
+    <script defer src="scripts/main.js"></script>
+</head>
+<body>
+    <header class="top">
+        <div class="wrap top-in">
+            <h1 data-i18n="title">TFT / JCC Match Report</h1>
+            <div class="tools">
+                <div class="lang" role="group" aria-label="Language">
+                    <button type="button" data-lang="zh" lang="zh-CN">中文</button>
+                    <button type="button" data-lang="en" lang="en">EN</button>
+                </div>
+                <button type="button" id="auth" class="ghost" disabled data-i18n="signIn">Sign in with Google</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div id="notice" role="status"></div>
+
+        <section id="section1" class="page-section report">
+            <div class="section-head">
+                <div>
+                    <h2 data-i18n="reportTitle">Season report</h2>
+                    <p class="note" data-i18n="scope">Counts only matches logged by hand.</p>
+                </div>
+                <div class="filters">
+                    <div class="seg" role="group" id="platformTabs">
+                        <button type="button" data-platform="" data-i18n="allPlatforms">All</button>
+                        <button type="button" data-platform="TFT">TFT</button>
+                        <button type="button" data-platform="JCC" data-i18n="jcc">JCC</button>
+                    </div>
+                    <label class="season"><span class="sr" data-i18n="season">Season</span><select id="seasonFilter"></select></label>
+                </div>
+            </div>
+
+            <div class="report-grid">
+                <dl id="stats">
+                    <div><dt data-i18n="games">Games</dt><dd id="total">0</dd></div>
+                    <div><dt data-i18n="avgPlace">Avg place</dt><dd id="average">—</dd></div>
+                    <div><dt data-i18n="top4">Top 4</dt><dd id="top4">—</dd></div>
+                    <div><dt data-i18n="wins">Wins</dt><dd id="wins">0</dd></div>
+                </dl>
+                <div class="panel">
+                    <h3 data-i18n="distribution">Placements</h3>
+                    <div id="distribution"></div>
+                </div>
+                <div class="panel">
+                    <h3 data-i18n="lastPlaces">Latest placements</h3>
+                    <div id="placements"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section2" class="page-section">
+            <h2 data-i18n="spotlightTitle">Spotlight</h2>
+            <div id="spotlight"></div>
+        </section>
+
+        <section id="section3" class="page-section">
+            <h2 data-i18n="recentTitle">Recent matches</h2>
+            <div id="recent"></div>
+        </section>
+
+        <section id="editor" class="page-section" hidden>
+            <div class="section-head">
+                <div>
+                    <h2 data-i18n="logTitle">Log a match</h2>
+                    <p class="note" data-i18n="privateNote">Only you can see the matches you log.</p>
+                </div>
+            </div>
+            <form id="matchForm" class="panel">
+                <div class="fields">
+                    <label><span data-i18n="platform">Platform</span>
+                        <select name="platform"><option value="TFT">TFT</option><option value="JCC" data-i18n="jcc">JCC</option></select></label>
+                    <label><span data-i18n="season">Season</span>
+                        <input name="season" maxlength="120" required data-i18n-ph="seasonPh"></label>
+                    <label><span data-i18n="date">Date</span>
+                        <input name="date" type="date" min="2019-01-01" max="9999-12-31" required></label>
+                    <label><span data-i18n="place">Placement</span>
+                        <select name="place" required><option value="" data-i18n="choose">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+                    <label class="wide"><span data-i18n="comp">Comp</span>
+                        <input name="comp" maxlength="500" required data-i18n-ph="compPh"></label>
+                    <label><span data-i18n="storyZh">Chinese recap (optional)</span>
+                        <textarea name="storyZh" rows="3" maxlength="20000" lang="zh-CN"></textarea></label>
+                    <label><span data-i18n="storyEn">English recap (optional)</span>
+                        <textarea name="storyEn" rows="3" maxlength="20000" lang="en"></textarea></label>
+                    <label class="wide"><span data-i18n="screenshot">Screenshot (optional)</span>
+                        <input name="image" type="file" accept="image/png,image/jpeg,image/webp">
+                        <small class="note" data-i18n="screenshotHint">PNG, JPEG or WebP. Compressed before saving.</small></label>
+                    <label class="check wide"><input name="featured" type="checkbox"> <span data-i18n="featureIt">Show this match as the spotlight</span></label>
+                </div>
+                <div class="actions">
+                    <button id="save" data-i18n="save">Save match</button>
+                    <p role="status" id="formStatus"></p>
+                </div>
+            </form>
+        </section>
+
+        <section id="counter" class="page-section">
+            <p id="count"></p>
+            <p class="note" data-i18n="footer">Logged by hand. Not connected to any game account.</p>
+        </section>
+    </main>
+</body>
+</html>
