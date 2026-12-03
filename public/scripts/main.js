@@ -177,7 +177,9 @@ class Main {
     }
 
     function render() {
-        const all = [...published, ...personal].filter(m => m && ['TFT', 'JCC'].includes(m.platform) && Number.isInteger(m.place) && m.place >= 1 && m.place <= 8 && typeof m.date === 'string');
+        const key = m => [m.platform, m.season, m.date, m.place, m.comp].join('|');
+        const mine = new Set(personal.map(key));
+        const all = [...published.filter(m => !mine.has(key(m))), ...personal].filter(m => m && ['TFT', 'JCC'].includes(m.platform) && Number.isInteger(m.place) && m.place >= 1 && m.place <= 8 && typeof m.date === 'string');
         const sf = $('seasonFilter'), prev = sf.value;
         const seasons = [...new Set(all.map(m => m.season))].sort();
         sf.replaceChildren(new Option(t('allSeasons'), ''), ...seasons.map(s => new Option(s, s)));

@@ -69,6 +69,14 @@ test('report shows placement badges, distribution and scoped stats',t=>browser(t
  assert.match(await ev(text('#recent')),/No matches/i);
 },sample,1280));
 
+test('a published match that is also in your private log is counted once',t=>browser(t,async ev=>{
+ await ev(`rows.push({id:'p1',platform:'JCC',season:'S',date:'2026-12-03',place:1,comp:'Same',featured:true})`);
+ await ev(`document.querySelector('#auth').click()`);
+ for(let n=0;n<60&&await ev(`document.querySelector('#total').textContent`)==='0';n++)await new Promise(r=>setTimeout(r,35));
+ await new Promise(r=>setTimeout(r,100));
+ assert.equal(await ev(`document.querySelector('#total').textContent`),'1');
+},[{id:'pub',platform:'JCC',season:'S',date:'2026-12-03',place:1,comp:'Same',featured:true}]));
+
 test('Google session gates private journal; add JPEG, remove and sign out',t=>browser(t,async ev=>{
  assert.equal(await ev(`document.querySelector('#auth').disabled`),false);
  await ev(`document.querySelector('#auth').click()`);
